@@ -6,7 +6,7 @@
     <title>Uma carta para você, Mãe</title>
     <meta
       name="description"
-      content="Pega um cafezinho e lê com calma — fiz esse cantinho de memórias só para você, Mãe."
+      content="Pega um café e lê com calma. Fiz essa carta de memórias só para você, Mãe."
     />
     <meta name="theme-color" content="#EFE6D8" />
 
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Uma carta para você, Mãe" />
     <meta
       property="og:description"
-      content="Pega um cafezinho e lê com calma — fiz esse cantinho de memórias só para você."
+      content="Pega um café e lê com calma. Fiz essa carta de memórias só para você, Mãe."
     />
     <meta property="og:image" content="./img/foto-18-anos.png" />
 
@@ -125,22 +125,6 @@
         <!-- Conteúdo dinâmico montado a partir de site/js/carta.js -->
         <div class="letter-flow" id="letterFlow"></div>
 
-        <!-- Bilhetinhos dobrados / interativos na mesa -->
-        <section class="notes-section reveal" aria-labelledby="notesHeading">
-          <div class="section-divider" aria-hidden="true">
-            <span></span>
-            <svg viewBox="0 0 36 18" width="36" height="18" fill="none">
-              <path d="M2 9 C10 9 14 3 18 3 C22 3 26 9 34 9 C26 9 22 15 18 15 C14 15 10 9 2 9 Z" stroke="currentColor" stroke-width="1.2" />
-              <circle cx="18" cy="9" r="2.2" fill="currentColor" />
-            </svg>
-            <span></span>
-          </div>
-          <p class="notes-eyebrow" id="notesEyebrow"></p>
-          <h3 class="notes-heading" id="notesHeading"></h3>
-          <p class="notes-hint">Toque em cada bilhetinho para abrir</p>
-          <div class="notes-grid" id="notesGrid"></div>
-        </section>
-
         <!-- Encerramento e assinatura -->
         <footer class="letter-closing reveal">
           <div class="closing-paragraphs" id="closingParagraphs"></div>
@@ -171,37 +155,6 @@
         </a>
       </nav>
     </main>
-
-    <!-- Lightbox para ver as fotos ampliadas -->
-    <div
-      class="lightbox"
-      id="lightbox"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="lightboxCaption"
-      hidden
-    >
-      <div class="lightbox-backdrop" data-close-lightbox></div>
-      <figure class="lightbox-card">
-        <button
-          class="lightbox-close"
-          id="lightboxClose"
-          type="button"
-          aria-label="Fechar foto"
-        >
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-        <div class="lightbox-frame">
-          <img id="lightboxImg" src="" alt="" />
-        </div>
-        <figcaption class="lightbox-caption">
-          <span class="lightbox-tag" id="lightboxTag"></span>
-          <p id="lightboxCaption"></p>
-        </figcaption>
-      </figure>
-    </div>
 
     <script src="./js/carta.js"></script>
     <script src="./js/app.js"></script>

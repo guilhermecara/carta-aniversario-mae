@@ -241,10 +241,7 @@ button {
 }
 
 .start-reading:focus-visible,
-.action-pill:focus-visible,
-.photo-button:focus-visible,
-.note-card:focus-visible,
-.lightbox-close:focus-visible {
+.action-pill:focus-visible {
   outline: 2px solid var(--terracotta);
   outline-offset: 4px;
 }
@@ -500,18 +497,15 @@ button {
   --tape-color: rgba(214, 184, 134, 0.58);
 }
 
-.photo-button {
+.photo-frame {
   display: block;
   width: 100%;
-  padding: 0;
-  border: 0;
   background: #f3ece1;
   border-radius: 2px;
   overflow: hidden;
-  cursor: zoom-in;
 }
 
-.photo-button img {
+.photo-frame img {
   width: 100%;
   height: auto;
   max-height: 410px;
@@ -520,11 +514,11 @@ button {
   transition: transform 420ms var(--ease);
 }
 
-.photo-pair .photo-button img {
+.photo-pair .photo-frame img {
   aspect-ratio: 4 / 4.4;
 }
 
-.scrapbook-photo:hover .photo-button img {
+.scrapbook-photo:hover .photo-frame img {
   transform: scale(1.025);
 }
 
@@ -550,147 +544,6 @@ button {
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink-soft);
-}
-
-/* Bilhetinhos dobrados interativos */
-.notes-section {
-  position: relative;
-  z-index: 1;
-  width: min(44rem, 100%);
-  margin: clamp(3rem, 6vw, 4.4rem) auto 0;
-  text-align: center;
-}
-
-.section-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  color: var(--olive-soft);
-}
-
-.section-divider span {
-  flex: 1;
-  max-width: 140px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(138, 160, 126, 0.55), transparent);
-}
-
-.notes-eyebrow {
-  margin: 0 0 0.45rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--terracotta);
-}
-
-.notes-heading {
-  margin: 0 0 0.4rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 4.5vw, 2.5rem);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.notes-hint {
-  margin: 0 0 1.8rem;
-  font-size: 0.92rem;
-  font-style: italic;
-  color: var(--ink-muted);
-}
-
-.notes-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-  align-items: stretch;
-}
-
-.note-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 178px;
-  padding: 1.45rem 1.2rem;
-  border: 1px solid rgba(184, 93, 59, 0.22);
-  border-radius: 6px;
-  background: linear-gradient(165deg, #fffdf9, #f5ecde);
-  box-shadow: 0 8px 20px rgba(56, 39, 25, 0.08);
-  text-align: center;
-  cursor: pointer;
-  transform: rotate(var(--note-tilt, 0deg));
-  transition: transform 280ms var(--ease), box-shadow 280ms var(--ease), border-color 240ms ease, background 280ms ease;
-}
-
-.note-card:hover {
-  transform: rotate(0deg) translateY(-4px);
-  box-shadow: 0 14px 28px rgba(56, 39, 25, 0.13);
-  border-color: rgba(184, 93, 59, 0.42);
-}
-
-.note-card.is-open {
-  background: #fffdf8;
-  border-color: rgba(91, 110, 82, 0.42);
-  transform: rotate(0deg);
-}
-
-.note-front {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.note-number {
-  font-family: var(--font-hand);
-  font-size: 1.45rem;
-  color: var(--terracotta);
-}
-
-.note-title {
-  font-family: var(--font-display);
-  font-size: 1.32rem;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.note-cue {
-  margin-top: 0.3rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--olive);
-}
-
-.note-body {
-  display: none;
-  margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.65;
-  color: var(--ink-soft);
-}
-
-.note-card.is-open .note-front {
-  display: none;
-}
-
-.note-card.is-open .note-body {
-  display: block;
-  animation: fadeInSoft 320ms var(--ease) both;
-}
-
-@keyframes fadeInSoft {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* Encerramento e assinatura */
@@ -786,98 +639,6 @@ button {
   transform: translateY(0);
 }
 
-/* Lightbox de fotos */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: grid;
-  place-items: center;
-  padding: clamp(1rem, 4vw, 2.5rem);
-}
-
-.lightbox[hidden] {
-  display: none;
-}
-
-.lightbox-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(38, 28, 20, 0.72);
-  backdrop-filter: blur(6px);
-}
-
-.lightbox-card {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  width: min(560px, 100%);
-  max-height: 92dvh;
-  overflow: auto;
-  padding: 14px 14px 20px;
-  border-radius: 6px;
-  background: #fffdf9;
-  box-shadow: 0 28px 70px rgba(20, 12, 6, 0.45);
-  animation: fadeInSoft 240ms var(--ease) both;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(251, 247, 240, 0.92);
-  color: var(--ink);
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-}
-
-.lightbox-close:hover {
-  color: var(--terracotta);
-}
-
-.lightbox-frame {
-  border-radius: 3px;
-  overflow: hidden;
-  background: #f2eadf;
-}
-
-.lightbox-frame img {
-  width: 100%;
-  max-height: min(60dvh, 520px);
-  object-fit: contain;
-  margin: 0 auto;
-}
-
-.lightbox-caption {
-  padding: 1rem 0.6rem 0.2rem;
-  text-align: center;
-}
-
-.lightbox-tag {
-  display: block;
-  margin-bottom: 0.2rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--olive);
-}
-
-.lightbox-caption p {
-  margin: 0;
-  font-family: var(--font-hand);
-  font-size: 1.65rem;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
 /* Responsivo para celulares */
 @media (max-width: 720px) {
   .sheet-corner-stamp {
@@ -907,14 +668,6 @@ button {
 
   .photo-pair .scrapbook-photo {
     max-width: 340px;
-  }
-
-  .notes-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .note-card {
-    min-height: 132px;
   }
 }
 
@@ -948,9 +701,7 @@ button {
   .sunlight-beam,
   .botanical-shadow,
   .cover,
-  .table-actions,
-  .notes-hint,
-  .lightbox {
+  .table-actions {
     display: none !important;
   }
 
@@ -973,19 +724,10 @@ button {
     transform: none !important;
   }
 
-  .scrapbook-photo,
-  .note-card {
+  .scrapbook-photo {
     break-inside: avoid;
     transform: none !important;
     box-shadow: none;
     border: 1px solid #d7cbb8;
-  }
-
-  .note-card .note-front {
-    display: none;
-  }
-
-  .note-card .note-body {
-    display: block !important;
   }
 }

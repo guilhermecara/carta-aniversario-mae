@@ -3,17 +3,8 @@
 
   const progressFill = $("#progressFill");
   const letterFlow = $("#letterFlow");
-  const notesGrid = $("#notesGrid");
   const closingParagraphs = $("#closingParagraphs");
   const printButton = $("#printButton");
-
-  const lightbox = $("#lightbox");
-  const lightboxImg = $("#lightboxImg");
-  const lightboxTag = $("#lightboxTag");
-  const lightboxCaption = $("#lightboxCaption");
-  const lightboxClose = $("#lightboxClose");
-
-  let lastFocusedTrigger = null;
 
   function renderHeader() {
     $("#coverEyebrow").textContent = CARTA.capa.eyebrow;
@@ -35,19 +26,15 @@
     const tapeRotation = foto.inclinacao && foto.inclinacao.startsWith("-") ? "2.8deg" : "-2.8deg";
     tape.style.setProperty("--tape-rot", tapeRotation);
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "photo-button";
-    button.setAttribute("aria-label", `Ampliar foto: ${foto.legenda}`);
+    const frame = document.createElement("div");
+    frame.className = "photo-frame";
 
     const img = document.createElement("img");
     img.src = foto.src;
     img.alt = foto.alt || foto.legenda;
     img.loading = "lazy";
     img.decoding = "async";
-    button.append(img);
-
-    button.addEventListener("click", () => openLightbox(foto, button));
+    frame.append(img);
 
     const figcaption = document.createElement("figcaption");
     figcaption.className = "photo-caption";
@@ -63,7 +50,7 @@
     captionText.textContent = foto.legenda;
     figcaption.append(captionText);
 
-    figure.append(tape, button, figcaption);
+    figure.append(tape, frame, figcaption);
     return figure;
   }
 
@@ -113,54 +100,6 @@
     letterFlow.append(fragment);
   }
 
-  function renderNotes() {
-    $("#notesEyebrow").textContent = CARTA.bilhetinhos.eyebrow;
-    $("#notesHeading").textContent = CARTA.bilhetinhos.titulo;
-
-    const fragment = document.createDocumentFragment();
-
-    for (const item of CARTA.bilhetinhos.itens) {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "note-card";
-      card.setAttribute("aria-expanded", "false");
-      card.style.setProperty("--note-tilt", item.inclinacao || "0deg");
-
-      const front = document.createElement("span");
-      front.className = "note-front";
-
-      const num = document.createElement("span");
-      num.className = "note-number";
-      num.textContent = item.numero;
-
-      const title = document.createElement("span");
-      title.className = "note-title";
-      title.textContent = item.titulo;
-
-      const cue = document.createElement("span");
-      cue.className = "note-cue";
-      cue.textContent = "Abrir bilhete";
-
-      front.append(num, title, cue);
-
-      const body = document.createElement("span");
-      body.className = "note-body";
-      body.textContent = item.mensagem;
-
-      card.append(front, body);
-
-      card.addEventListener("click", () => {
-        const willOpen = !card.classList.contains("is-open");
-        card.classList.toggle("is-open", willOpen);
-        card.setAttribute("aria-expanded", String(willOpen));
-      });
-
-      fragment.append(card);
-    }
-
-    notesGrid.append(fragment);
-  }
-
   function renderClosing() {
     for (const texto of CARTA.encerramento.paragrafos) {
       const p = document.createElement("p");
@@ -171,38 +110,6 @@
     $("#signatureLead").textContent = CARTA.encerramento.despedida;
     $("#signatureName").textContent = CARTA.encerramento.assinatura;
     $("#signaturePs").textContent = CARTA.encerramento.ps;
-  }
-
-  function openLightbox(foto, trigger) {
-    lastFocusedTrigger = trigger;
-    lightboxImg.src = foto.src;
-    lightboxImg.alt = foto.alt || foto.legenda;
-    lightboxTag.textContent = foto.tag || "";
-    lightboxCaption.textContent = foto.legenda || "";
-    lightbox.hidden = false;
-    document.body.style.overflow = "hidden";
-    lightboxClose.focus({ preventScroll: true });
-  }
-
-  function closeLightbox() {
-    if (lightbox.hidden) return;
-    lightbox.hidden = true;
-    document.body.style.overflow = "";
-    lightboxImg.removeAttribute("src");
-    lastFocusedTrigger?.focus({ preventScroll: true });
-    lastFocusedTrigger = null;
-  }
-
-  function setupLightbox() {
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (event) => {
-      if (event.target.hasAttribute("data-close-lightbox")) {
-        closeLightbox();
-      }
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeLightbox();
-    });
   }
 
   function setupScrollReveal() {
@@ -242,9 +149,7 @@
 
   renderHeader();
   renderBlocks();
-  renderNotes();
   renderClosing();
-  setupLightbox();
   setupScrollReveal();
   setupReadingProgress();
 
