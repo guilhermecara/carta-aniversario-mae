@@ -298,42 +298,6 @@ button {
   background-size: 100% 2.4rem;
 }
 
-/* Carimbo discreto no canto superior direito da folha */
-.sheet-corner-stamp {
-  position: absolute;
-  top: clamp(1.4rem, 3.8vw, 2.7rem);
-  right: clamp(1.4rem, 4.4vw, 3.2rem);
-  transform: rotate(7deg);
-  pointer-events: none;
-  user-select: none;
-  opacity: 0.72;
-}
-
-.stamp-ring {
-  display: grid;
-  place-items: center;
-  width: 78px;
-  height: 78px;
-  padding: 6px;
-  border: 1.5px dashed rgba(184, 93, 59, 0.52);
-  border-radius: 50%;
-  color: var(--terracotta);
-  text-align: center;
-  line-height: 1.1;
-}
-
-.stamp-top,
-.stamp-bottom {
-  font-size: 0.52rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-}
-
-.stamp-icon {
-  font-size: 1.05rem;
-  color: var(--gold);
-}
-
 /* Cabeçalho da carta */
 .letter-header {
   position: relative;
@@ -641,12 +605,6 @@ button {
 
 /* Responsivo para celulares */
 @media (max-width: 720px) {
-  .sheet-corner-stamp {
-    top: 1rem;
-    right: 1rem;
-    transform: rotate(7deg) scale(0.82);
-  }
-
   .letter-sheet::before {
     transform: rotate(-0.5deg) translate(-3px, 5px);
   }

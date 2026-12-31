@@ -4,10 +4,10 @@
 
 const CARTA = {
   capa: {
-    eyebrow: "Para a Dona Gabriela",
+    eyebrow: "Para a minha mãe",
     titulo: "Uma carta para você, Mãe",
     subtitulo:
-      "Pega um café e lê com calma. Não é nada demais, mas fiz esse cantinho aqui só para você.",
+      "Fiz esse site só para você, com algumas fotos nossas e umas coisas que eu queria te falar.",
   },
 
   cabecalho: {
@@ -26,7 +26,7 @@ const CARTA = {
       capitulo: "Desde lá atrás",
       paragrafos: [
         "Eu sei que no dia a dia eu nem sempre falo muito essas coisas, e também não sei fazer cartão desenhado à mão. Então resolvi fazer do meu jeito, montando essa página aqui só para você.",
-        "Olhando essas fotos antigas, dá até para ver o quanto o tempo passou. Você já está ficando velha mesmo, né, Dona Gabriela? Brincadeira (mais ou menos). Mas falando sério, desde pequeno você sempre esteve ali do meu lado, me levando para todo canto, aguentando minhas fases e cuidando de mim.",
+        "Olhando essas fotos antigas, dá até para ver o quanto o tempo passou. Você já está ficando velha mesmo, né, Mãe? Brincadeira (mais ou menos). Mas falando sério, desde pequeno você sempre esteve ali do meu lado, me levando para todo canto, aguentando minhas fases e cuidando de mim.",
       ],
     },
     {
@@ -56,11 +56,6 @@ const CARTA = {
       alinhamento: "right",
       inclinacao: "1.4deg",
       fita: "terracotta",
-    },
-    {
-      tipo: "citacao",
-      texto:
-        "Você pode até ser meio chata às vezes, mas não existe ninguém nesse mundo que cuida da gente igual a você.",
     },
     {
       tipo: "texto",
