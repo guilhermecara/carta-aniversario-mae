@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uma carta para você, Mãe</title>
+    <meta
+      name="description"
+      content="Pega um cafezinho e lê com calma — fiz esse cantinho de memórias só para você, Mãe."
+    />
+    <meta name="theme-color" content="#EFE6D8" />
+
+    <!-- Prévia bonita ao enviar o link no WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Uma carta para você, Mãe" />
+    <meta
+      property="og:description"
+      content="Pega um cafezinho e lê com calma — fiz esse cantinho de memórias só para você."
+    />
+    <meta property="og:image" content="./img/foto-18-anos.png" />
+
+    <link rel="icon" href="./img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- Barra suave de progresso da leitura -->
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Luz natural da manhã e textura de mesa de linho -->
+    <div class="table-texture" aria-hidden="true"></div>
+    <div class="sunlight-beam" aria-hidden="true"></div>
+    <svg class="botanical-shadow" viewBox="0 0 420 420" aria-hidden="true" focusable="false">
+      <g fill="#5c4734">
+        <path d="M420 0 C350 75 280 155 215 265 C210 273 200 268 206 259 C268 152 336 72 404 0 Z" />
+        <ellipse cx="322" cy="96" rx="54" ry="18" transform="rotate(-38 322 96)" />
+        <ellipse cx="352" cy="146" rx="48" ry="16" transform="rotate(14 352 146)" />
+        <ellipse cx="268" cy="168" rx="52" ry="17" transform="rotate(-48 268 168)" />
+        <ellipse cx="298" cy="218" rx="44" ry="15" transform="rotate(12 298 218)" />
+        <ellipse cx="222" cy="236" rx="40" ry="14" transform="rotate(-55 222 236)" />
+      </g>
+    </svg>
+
+    <main class="table-surface">
+      <!-- Capa / Abertura na mesa -->
+      <header class="cover" id="topo">
+        <div class="cover-inner">
+          <svg
+            class="olive-emblem"
+            viewBox="0 0 120 56"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M14 42 C40 34 78 24 106 14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M42 33 C34 24 35 14 43 11 C49 17 50 26 42 33 Z"
+              fill="currentColor"
+              opacity="0.72"
+            />
+            <path
+              d="M62 27 C57 18 61 10 69 8 C73 15 71 23 62 27 Z"
+              fill="currentColor"
+              opacity="0.88"
+            />
+            <path
+              d="M84 21 C82 13 88 7 95 7 C97 13 92 19 84 21 Z"
+              fill="currentColor"
+              opacity="0.68"
+            />
+            <path
+              d="M54 31 C60 39 70 42 78 38 C73 31 64 28 54 31 Z"
+              fill="#B85D3B"
+              opacity="0.72"
+            />
+            <path
+              d="M76 24 C83 31 93 33 100 28 C94 22 85 20 76 24 Z"
+              fill="#C9953B"
+              opacity="0.75"
+            />
+          </svg>
+
+          <p class="eyebrow" id="coverEyebrow"></p>
+          <h1 class="cover-title" id="coverTitle"></h1>
+          <p class="cover-subtitle" id="coverSubtitle"></p>
+
+          <a class="start-reading" href="#carta">
+            <span>Abrir o caderno</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M6 13l6 6 6-6" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Folhas do caderno de memórias -->
+      <article class="letter-sheet" id="carta" aria-label="Carta para a minha mãe">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="sheet-corner-stamp" aria-hidden="true">
+          <span class="stamp-ring">
+            <span class="stamp-top">COM CARINHO</span>
+            <span class="stamp-icon">☀</span>
+            <span class="stamp-bottom">DE SEMPRE</span>
+          </span>
+        </div>
+
+        <header class="letter-header reveal">
+          <p class="letter-date" id="letterDate"></p>
+          <h2 class="letter-salutation" id="letterSalutation"></h2>
+        </header>
+
+        <!-- Conteúdo dinâmico montado a partir de site/js/carta.js -->
+        <div class="letter-flow" id="letterFlow"></div>
+
+        <!-- Bilhetinhos dobrados / interativos na mesa -->
+        <section class="notes-section reveal" aria-labelledby="notesHeading">
+          <div class="section-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 36 18" width="36" height="18" fill="none">
+              <path d="M2 9 C10 9 14 3 18 3 C22 3 26 9 34 9 C26 9 22 15 18 15 C14 15 10 9 2 9 Z" stroke="currentColor" stroke-width="1.2" />
+              <circle cx="18" cy="9" r="2.2" fill="currentColor" />
+            </svg>
+            <span></span>
+          </div>
+          <p class="notes-eyebrow" id="notesEyebrow"></p>
+          <h3 class="notes-heading" id="notesHeading"></h3>
+          <p class="notes-hint">Toque em cada bilhetinho para abrir</p>
+          <div class="notes-grid" id="notesGrid"></div>
+        </section>
+
+        <!-- Encerramento e assinatura -->
+        <footer class="letter-closing reveal">
+          <div class="closing-paragraphs" id="closingParagraphs"></div>
+          <div class="signature-block">
+            <p class="signature-lead" id="signatureLead"></p>
+            <p class="signature-name" id="signatureName"></p>
+            <p class="signature-ps" id="signaturePs"></p>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Ações discretas na mesa -->
+      <nav class="table-actions" aria-label="Ações da carta">
+        <button class="action-pill" id="printButton" type="button">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V3h12v6" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="7" />
+          </svg>
+          <span>Guardar ou imprimir carta</span>
+        </button>
+
+        <a class="action-pill action-pill-ghost" href="#topo">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M6 11l6-6 6 6" />
+          </svg>
+          <span>Voltar ao início</span>
+        </a>
+      </nav>
+    </main>
+
+    <!-- Lightbox para ver as fotos ampliadas -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxCaption"
+      hidden
+    >
+      <div class="lightbox-backdrop" data-close-lightbox></div>
+      <figure class="lightbox-card">
+        <button
+          class="lightbox-close"
+          id="lightboxClose"
+          type="button"
+          aria-label="Fechar foto"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <div class="lightbox-frame">
+          <img id="lightboxImg" src="" alt="" />
+        </div>
+        <figcaption class="lightbox-caption">
+          <span class="lightbox-tag" id="lightboxTag"></span>
+          <p id="lightboxCaption"></p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <script src="./js/carta.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
